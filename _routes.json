@@ -1,1 +1,1 @@
-{"version":1,"include":["/api/visits"],"exclude":[]}
+{"version":1,"include":["/api/visits","/README.md","/netlify.toml","/wrangler.toml","/.gitignore","/_routes.json"],"exclude":[]}

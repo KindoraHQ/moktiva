@@ -1,10 +1,10 @@
 'use strict';
 const apps = {
   v2rayng: {name:'v2rayNG',icon:'V',color:'purple',url:'https://github.com/2dust/v2rayNG/releases/download/2.3.11/v2rayNG_2.3.11_universal.apk',description:'پیشنهاد ما برای اندروید؛ لینک اشتراک موکیتا را اضافه کنید و کانفیگ‌ها خودکار به‌روز می‌شوند.',platforms:['android']},
-  v2raytun: {name:'v2RayTun',icon:'',color:'',logo:'assets/v2raytun.png',version:'5.27.84',guide:'guides/v2raytun.html',url:'https://github.com/LXST-CODE/v2RayTun/releases/download/android-v5.27.84/v2RayTun-android-universal-v5.27.84.apk',iosUrl:'https://apps.apple.com/app/id6476628951',description:'پیشنهاد ما برای آیفون و آیپد؛ روی اندروید هم کار می‌کند. لینک اشتراک را از کلیپ‌بورد اضافه کنید.',platforms:['ios','android']},
+  v2raytun: {name:'v2RayTun',icon:'',color:'',logo:'assets/v2raytun.png',version:'5.27.84',guide:'guides/v2raytun.html',url:'https://github.com/LXST-CODE/v2RayTun/releases/download/android-v5.27.84/v2RayTun-android-universal-v5.27.84.apk',description:'گزینهٔ دوم برای اندروید؛ لینک اشتراک را از کلیپ‌بورد اضافه کنید.',platforms:['android']},
+  streisand: {name:'Streisand',icon:'S',color:'purple',url:'https://apps.apple.com/app/streisand/id6450534064',description:'پیشنهاد ما برای آیفون و آیپد؛ لینک اشتراک موکیتا را از کلیپ‌بورد اضافه کنید.',platforms:['ios']},
   hiddify: {name:'Hiddify',icon:'H',color:'',url:'https://github.com/hiddify/hiddify-app/releases/latest/download/Hiddify-Android-universal.apk',description:'یک برنامه برای چند دستگاه؛ لینک اشتراک را از کلیپ‌بورد اضافه کنید.',platforms:['android','ios','windows']},
-  streisand: {name:'Streisand',icon:'S',color:'purple',url:'https://apps.apple.com/app/streisand/id6450534064',description:'برنامهٔ آیفون و آیپد؛ برای افزودن پروفایل شخصی و اتصال با تنظیمات سازگار.',platforms:['ios']},
-  v2box: {name:'V2Box',icon:'V',color:'blue',url:'https://apps.apple.com/app/v2box-v2ray-client/id6446814690',description:'کلاینت آیفون با پشتیبانی از پروفایل‌های سازگار VLESS و REALITY.',platforms:['ios']},
+  v2box: {name:'V2Box',icon:'V',color:'blue',url:'https://apps.apple.com/app/v2box-v2ray-client/id6446814690',description:'گزینهٔ دیگر برای آیفون؛ لینک اشتراک را در بخش Configs اضافه کنید.',platforms:['ios']},
   v2rayn: {name:'v2rayN',icon:'N',color:'blue',url:'https://github.com/2dust/v2rayN/releases/latest/download/v2rayN-windows-64.zip',description:'نسخهٔ ۶۴بیتی ویندوز برای رایانه‌های Intel و AMD؛ فایل ZIP را کامل استخراج و برنامه را اجرا کنید.',platforms:['windows']}
 };
 const platformNames={android:'اندروید',ios:'آیفون و آیپد',windows:'ویندوز'};
@@ -20,7 +20,7 @@ function renderApps(platform){
   const article=document.createElement('article');article.className='app-card';
   article.innerHTML=`<div class="app-top"><span class="app-icon ${app.color}" aria-hidden="true">${app.icon}</span><div><h3 dir="ltr">${app.name}</h3><small>${platformNames[platform]} · منبع رسمی</small></div></div><p>${app.description}</p><div class="app-actions"><a target="_blank" rel="noopener noreferrer">دریافت برنامه ↗</a><button class="text-link" type="button">آموزش اتصال ←</button></div>`;
   const link=article.querySelector('a');
-  link.href=id==='hiddify'?(platform==='ios'?hiddifyIOS:platform==='windows'?hiddifyWindows:app.url):(platform==='ios'&&app.iosUrl?app.iosUrl:app.url);
+  link.href=id==='hiddify'?(platform==='ios'?hiddifyIOS:platform==='windows'?hiddifyWindows:app.url):app.url;
   link.textContent=platform==='ios'?'دریافت از App Store ↗':platform==='android'?'دانلود مستقیم APK ↓':id==='v2rayn'?'دانلود ZIP ویندوز x64 ↓':'دانلود نصب ویندوز x64 ↓';
   link.setAttribute('aria-label',platform==='ios'?`دریافت ${app.name} از App Store؛ در پنجرهٔ جدید`:`دانلود مستقیم ${app.name} برای ${platformNames[platform]}`);
   const guideButton=article.querySelector('button');
@@ -39,7 +39,7 @@ function renderApps(platform){
     article.querySelector('.app-icon').replaceWith(logo);
     const version=document.createElement('bdi');
     version.textContent=app.version;
-    if(platform==='android')article.querySelector('small').append(' · نسخهٔ ',version);
+    article.querySelector('small').append(' · نسخهٔ ',version);
   } else {
     guideButton.addEventListener('click',()=>showGuide(id,platform));
   }
@@ -59,7 +59,7 @@ function showGuide(id,platform){
  const pick='تست سرعت بگیرید و روی کانفیگی بزنید که کوچک‌ترین عدد ms را دارد (هر چه کوچک‌تر، بهتر). کانفیگی را که جلویش -1 آمد انتخاب نکنید.';
  if(id==='hiddify')steps=['نسخهٔ مناسب '+platformNames[platform]+' را از لینک رسمی کارت برنامه نصب و باز کنید.',...common,'در برنامه روی افزودن پروفایل (+) بزنید و گزینهٔ ورود از کلیپ‌بورد را انتخاب کنید. همهٔ کانفیگ‌های اشتراک اضافه می‌شوند.','دکمهٔ اتصال را بزنید.',platform==='windows'?'اگر اتصال برقرار است ولی مرورگر تغییر مسیر نمی‌دهد، حالت پراکسی سیستم را در برنامه بررسی کنید. حالت TUN بسته به تنظیمات ممکن است دسترسی مدیر بخواهد.':'درخواست سیستم‌عامل برای ایجاد VPN را تأیید کنید. پس از اتصال، بازشدن یک صفحه را امتحان کنید.'];
  if(id==='v2rayng')steps=['v2rayNG را نصب و باز کنید.',...common,'دکمهٔ سه‌خط (☰) ← Subscription group setting ← دکمهٔ + را بزنید.','در Remarks بنویسید Mokita، لینک را در URL بچسبانید، Enable auto update را روشن کنید و تیک (✓) را بزنید.','به صفحهٔ اصلی برگردید؛ سه‌نقطه (⋮) ← Update subscription را بزنید تا کانفیگ‌ها بیایند.','سه‌نقطه (⋮) ← Test real delay را بزنید. روی کانفیگی بزنید که کوچک‌ترین عدد ms را دارد و دکمهٔ گرد پایین صفحه را بزنید. در اولین اتصال، اجازهٔ VPN اندروید را تأیید کنید.'];
- if(id==='streisand')steps=['Streisand را از App Store نصب و باز کنید.',...common,'با دکمهٔ +، گزینهٔ ورود از کلیپ‌بورد (Import from clipboard) را انتخاب کنید.',pick,'دکمهٔ اتصال را بزنید. اجازهٔ افزودن تنظیمات VPN را در آیفون تأیید کنید و در صورت درخواست، رمز خود گوشی را وارد کنید.'];
+ if(id==='streisand')steps=['Streisand را از App Store نصب و باز کنید.',...common,'دکمهٔ + بالای صفحه را بزنید و ورود از کلیپ‌بورد (Import from Clipboard) را انتخاب کنید. برنامه همهٔ کانفیگ‌های اشتراک را اضافه می‌کند.',pick,'دکمهٔ اتصال را بزنید. اجازهٔ افزودن تنظیمات VPN را در آیفون تأیید کنید و در صورت درخواست، رمز خود گوشی را وارد کنید.'];
  if(id==='v2box')steps=['V2Box - V2ray Client را از لینک App Store همین کارت نصب کنید.',...common,'به بخش Configs بروید؛ روی + بزنید و افزودن اشتراک (Subscription) را انتخاب کنید و لینک را بچسبانید.',pick,'به صفحهٔ اتصال برگردید و کنترل اتصال را فعال کنید. اجازهٔ افزودن VPN به آیفون را تأیید کنید.'];
  if(id==='v2rayn')steps=['روی «دانلود ZIP ویندوز x64» در کارت v2rayN بزنید. این فایل برای رایانه‌های ۶۴بیتی Intel و AMD است؛ پس از دانلود با Extract All بسته را کامل استخراج و v2rayN.exe را اجرا کنید.',...common,'از منوی Subscription group ← Subscription group settings ← Add، لینک را در URL بچسبانید و ذخیره کنید؛ سپس Update subscription را بزنید.','همهٔ کانفیگ‌ها را انتخاب کنید (Ctrl+A) و Test real delay بگیرید؛ کانفیگ با کوچک‌ترین عدد ms را فعال کنید.','System proxy را روی Set system proxy قرار دهید. برای تلگرام دسکتاپ و برنامه‌های دیگر، حالت TUN را روشن کنید؛ ممکن است دسترسی مدیر بخواهد.'];
  const guidePage={v2rayng:'guides/android.html#v2rayng-sub',v2rayn:'guides/windows.html',streisand:'guides/iphone.html',v2box:'guides/iphone.html',hiddify:platform==='ios'?'guides/iphone.html':platform==='windows'?'guides/windows.html':'guides/android.html'}[id];
