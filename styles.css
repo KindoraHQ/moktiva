@@ -24,17 +24,17 @@
 .service-grid article:nth-child(2) .service-buy{background:linear-gradient(135deg,#f2eaff,#ded0fa);border-color:#c5b3e4;color:#513879}
 .service-grid article:nth-child(3) .service-buy{background:linear-gradient(135deg,#eaf3ff,#ccdef8);border-color:#aec7e8;color:#2c4f7d}
 .wallet-copy{background:linear-gradient(135deg,#f2ebff,#e3d6f8);border-color:#cbb9e3;box-shadow:inset 0 1px 0 white,0 3px 0 #c9b7dd6b;color:#4d396d;font-weight:600}
-.wallet-card:has(#tron-address) .wallet-copy{background:linear-gradient(135deg,#e7f7f1,#ccecdf);border-color:#afd8c6;color:#245944;box-shadow:inset 0 1px 0 white,0 3px 0 #a8cfbd80}
+.wallet-card:has(#bnb-address) .wallet-copy{background:linear-gradient(135deg,#fff7df,#fbe6a8);border-color:#ecd27e;color:#6b5210;box-shadow:inset 0 1px 0 white,0 3px 0 #e8cf7f80}
 .wallet-card:has(#bitcoin-address) .wallet-copy{background:linear-gradient(135deg,#fff5e5,#ffe4b8);border-color:#e8c894;color:#6b471b;box-shadow:inset 0 1px 0 white,0 3px 0 #ddbd8a80}
 .payment-tabs button{font-weight:600;box-shadow:inset 0 1px 0 #fff,0 3px 0 #1c20340c;border-width:1px}
 .payment-tabs [data-payment=rial]{background:#eef8f0;border-color:#c4ddcc;color:#315b40}
 .payment-tabs [data-payment=ethereum]{background:#f0ecfb;border-color:#d4c9eb;color:#59467e}
-.payment-tabs [data-payment=tron]{background:#fff0ef;border-color:#efcfcd;color:#8b4242}
+.payment-tabs [data-payment=bnb]{background:#fff7df;border-color:#ecd27e;color:#6b5210}
 .payment-tabs [data-payment=bitcoin]{background:#fff5e4;border-color:#ead7b3;color:#795322}
 .payment-tabs button[aria-pressed=true]{background:#29243e;border-color:#29243e;color:#fff;box-shadow:0 3px 0 #161326,0 6px 14px #28233d24}
 .payment-tabs [data-payment=rial][aria-pressed=true]{background:#286446;border-color:#286446}
 .payment-tabs [data-payment=ethereum][aria-pressed=true]{background:#604986;border-color:#604986}
-.payment-tabs [data-payment=tron][aria-pressed=true]{background:#994343;border-color:#994343}
+.payment-tabs [data-payment=bnb][aria-pressed=true]{background:#b8860b;border-color:#b8860b}
 .payment-tabs [data-payment=bitcoin][aria-pressed=true]{background:#85551b;border-color:#85551b}
 .filters button.selected{background:linear-gradient(135deg,#fff,#f2edfc);box-shadow:0 2px 0 #d4cce5,0 4px 10px #28223f0a;color:#51416f;font-weight:650}
 .app-actions>a{padding:8px 12px;background:#efebf7;border:1px solid #e1d9ed;border-radius:7px;font-size:11px;box-shadow:0 2px 0 #d7cce5;color:#544071;white-space:nowrap}
