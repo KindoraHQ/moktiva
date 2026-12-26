@@ -231,3 +231,5 @@ html[data-theme="light"] .speed-test-action .trial-deadline { color: #b91c1c; }
 .manager-card .button{justify-content:center;text-align:center;font-size:16px;font-weight:700;padding:14px 22px}
 html[data-theme="light"] .manager-card{background:#fffdf8;color:#263344;border-color:#b9a77d99;box-shadow:0 10px 26px #6b5a3426}html[data-theme="light"] .manager-card small{color:#79602e}
 @media(max-width:800px){.hero-art.mokita-logo-art{display:contents}.manager-card{order:-1;justify-self:center;margin-bottom:18px}.mokita-logo-art .mokita-hero-logo{justify-self:center;width:min(100%,340px)}}
+html[data-theme="light"] .hero-actions .button:not(.primary){background:#fffdf8;color:#263344;border:1px solid #b9a77d}
+html[data-theme="light"] .contact-links .channel-link{color:#5f4a1e;font-weight:700}
