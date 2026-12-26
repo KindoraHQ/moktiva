@@ -226,9 +226,8 @@ html[data-theme="light"] .speed-test-action .trial-deadline { color: #b91c1c; }
 .sales-contacts{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
 .sales-ids{font-size:15px;line-height:2}
 .hero-art.mokita-logo-art{height:auto;gap:22px;align-content:center}.mokita-logo-art .mokita-hero-logo{width:min(100%,430px)}
-.manager-card{display:flex;align-items:center;gap:18px;padding:12px 14px 12px 28px;border-radius:100px;background:#202d3eea;border:1px solid #d4bd8c66;color:#ede9de;box-shadow:0 10px 28px #080d1740;transition:transform .18s ease,box-shadow .18s ease}
-.manager-card img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #d4bd8c;flex:none}.manager-card span{display:flex;flex-direction:column;line-height:1.65}.manager-card strong{font-size:20px}.manager-card small{font-size:14px;color:#d4bd8c}.manager-card b{font-size:14px;color:#a7f0d1}
-.manager-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #080d1759}.manager-card:focus-visible{outline:3px solid #8b6dc2;outline-offset:5px}
-html[data-theme="light"] .manager-card{background:#fffdf8;color:#263344;border-color:#b9a77d99;box-shadow:0 10px 26px #6b5a3426}html[data-theme="light"] .manager-card small{color:#79602e}html[data-theme="light"] .manager-card b{color:#1f6a4d}
+.manager-card{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:16px 18px 20px;border-radius:28px;background:#202d3eea;border:1px solid #d4bd8c66;color:#ede9de;box-shadow:0 10px 28px #080d1740}
+.manager-who{display:flex;align-items:center;gap:18px;border-radius:60px}.manager-who img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #d4bd8c;flex:none}.manager-who span{display:flex;flex-direction:column;line-height:1.7}.manager-who strong{font-size:21px}.manager-who small{font-size:15px;color:#d4bd8c}
+.manager-card .button{justify-content:center;text-align:center;font-size:16px;font-weight:700;padding:14px 22px}
+html[data-theme="light"] .manager-card{background:#fffdf8;color:#263344;border-color:#b9a77d99;box-shadow:0 10px 26px #6b5a3426}html[data-theme="light"] .manager-card small{color:#79602e}
 @media(max-width:800px){.hero-art.mokita-logo-art{display:contents}.manager-card{order:-1;justify-self:center;margin-bottom:18px}.mokita-logo-art .mokita-hero-logo{justify-self:center;width:min(100%,340px)}}
-@media(prefers-reduced-motion:reduce){.manager-card{transition:none}.manager-card:hover{transform:none}}
