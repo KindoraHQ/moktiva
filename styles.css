@@ -223,3 +223,5 @@ main > #plans{padding-top:32px;padding-bottom:42px}
 .speed-test-action .trial-deadline { color: #ff7777; }
 
 html[data-theme="light"] .speed-test-action .trial-deadline { color: #b91c1c; }
+.sales-contacts{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.sales-ids{font-size:15px;line-height:2}
